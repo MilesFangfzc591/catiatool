@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CATIA知识大全 - 汽车内外饰设计专业平台</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <!-- 统一的 Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0066cc',
+                        secondary: '#4d94ff',
+                        accent: '#00a3cc',
+                        dark: '#1a1a2e',
+                        light: '#f5f5f5',
+                        success: '#28a745',
+                        warning: '#ffc107',
+                        danger: '#dc3545',
+                        info: '#17a2b8'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'card': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
+                        'card-hover': '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+            }
+            .transition-all-300 {
+                transition: all 300ms ease-in-out;
+            }
+            .bg-gradient-blue {
+                background: linear-gradient(135deg, #0066cc 0%, #00a3cc 100%);
+            }
+            .bg-gradient-dark {
+                background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- 顶部导航栏 -->
+    <header class="bg-gradient-blue text-white shadow-md">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fa fa-cube text-2xl"></i>
+                <h1 class="text-xl md:text-2xl font-bold text-shadow">CATIA知识大全</h1>
+            </div>
+            <div class="relative w-full max-w-md hidden md:block">
+                <input type="text" id="search-input" placeholder="搜索CATIA知识、技巧..." 
+                    class="w-full py-2 px-4 pr-10 rounded-full text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-300">
+                <button id="search-btn" class="absolute right-3 top-2 text-gray-500 hover:text-primary">
+                    <i class="fa fa-search"></i>
+                </button>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button id="theme-toggle" class="p-2 rounded-full hover:bg-blue-700 transition-all-300">
+                    <i class="fa fa-moon-o"></i>
+                </button>
+                <button id="mobile-search-btn" class="p-2 rounded-full hover:bg-blue-700 transition-all-300 md:hidden">
+                    <i class="fa fa-search"></i>
+                </button>
+            </div>
+        </div>
+        <!-- 移动端搜索框 -->
+        <div id="mobile-search" class="hidden md:hidden px-4 pb-3">
+            <div class="relative">
+                <input type="text" placeholder="搜索CATIA知识、技巧..." 
+                    class="w-full py-2 px-4 pr-10 rounded-full text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-300">
+                <button class="absolute right-3 top-2 text-gray-500 hover:text-primary">
+                    <i class="fa fa-search"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要内容区 -->
+    <div class="container mx-auto px-4 py-6 flex flex-col md:flex-row">
+        <!-- 左侧导航栏 -->
+        <aside class="w-full md:w-1/4 mb-6 md:mb-0 md:pr-6">
+            <nav class="bg-white rounded-lg shadow-card p-4 sticky top-4">
+                <h2 class="text-lg font-bold mb-4 text-primary border-b pb-2">知识分类</h2>
+                <ul class="space-y-1">
+                    <li>
+                        <button class="nav-link w-full text-left py-2 px-3 rounded-md hover:bg-blue-50 flex justify-between items-center" data-target="basic-knowledge">
+                            <span><i class="fa fa-book mr-2"></i>基础知识</span>
+                            <i class="fa fa-chevron-down text-xs"></i>
+                        </button>
+                        <ul class="sub-nav hidden pl-4 mt-1 space-y-1">
+                            <li><a href="#basic-interface" class="block py-1 px-3 rounded hover:bg-blue-50 text-sm">界面介绍</a></li>
+                            <li><a href="#basic-modules" class="block py-1 px-3 rounded hover:bg-blue-50 text-sm">模块概览</a></li>
+                            <li><a href="#basic-workflow" class="block py-1 px-3 rounded hover:bg-blue-50 text-sm">工作流程</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <button class="nav-link w-full text-left py-2 px-3 rounded-md hover:bg-blue-50 flex justify-between items-center" data-target="tips-tricks">
+                            <span><i class="fa fa-lightbulb-o mr-2"></i>小技巧</span>
+                            <i class="fa fa-chevron-down text-xs"></i>
+                        </button>
+                        <ul class="sub-nav hidden pl-4 mt-1 space-y-1">
+                            <li><a href="#tips-shortcuts" class="block py-1 px-3 rounded hover:bg-blue-50 text-sm">快捷键</a></li>
+                            <li><a href="#tips-mouse" class="block py-1 px-3 rounded hover:bg-blue-50 text-sm">鼠标操作</a></li>
+                            <li><a href="#tips-efficiency" class="block py-1 px-3 rounded hover:bg-blue-50 text-sm">效率提升</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <button class="nav-link w-full text-left py-2 px-3 rounded-md hover:bg-blue-50 flex justify-between items-center" data-target="theoretical-knowledge">
+                            <span><i class="fa fa-graduation-cap mr-2"></i>理论知识</span>
+                            <i class="fa fa-chevron-down text-xs"></i>
+                        </button>
+                        <ul class="sub-nav hidden pl-4 mt-1 space-y-1">
+                            <li><a href="#theory-modeling" class="block py-1 px-3 rounded hover:bg-blue-50 text-sm">建模理论</a></li>
+                            <li><a href="#theory-surface" class="block py-1 px-3 rounded hover:bg-blue-50 text-sm">曲面理论</a></li>
+                            <li><a href="#theory-assembly" class="block py-1 px-3 rounded hover:bg-blue-50 text-sm">装配理论</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <button class="nav-link w-full text-left py-2 px-3 rounded-md hover:bg-blue-50 flex justify-between items-center bg-blue-50" data-target="auto-interior-exterior">
+                            <span><i class="fa fa-car mr-2"></i>汽车内外饰</span>
+                            <i class="fa fa-chevron-down text-xs"></i>
+                        </button>
+                        <ul class="sub-nav pl-4 mt-1 space-y-1">
+                            <li><a href="#auto-interior" class="block py-1 px-3 rounded hover:bg-blue-50 text-sm">内饰设计</a></li>
+                            <li><a href="#auto-exterior" class="block py-1 px-3 rounded hover:bg-blue-50 text-sm">外饰设计</a></li>
+                            <li><a href="#auto-parametric" class="block py-1 px-3 rounded hover:bg-blue-50 text-sm">参数化设计</a></li>
+                            <li><a href="#auto-case" class="block py-1 px-3 rounded hover:bg-blue-50 text-sm">案例分析</a></li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <h2 class="text-lg font-bold mt-6 mb-4 text-primary border-b pb-2">热门标签</h2>
+                <div class="flex flex-wrap gap-2">
+                    <span class="tag-badge px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm hover:bg-blue-200 cursor-pointer">#GSD曲面</span>
+                    <span class="tag-badge px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm hover:bg-blue-200 cursor-pointer">#参数化</span>
+                    <span class="tag-badge px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm hover:bg-blue-200 cursor-pointer">#汽车内饰</span>
+                    <span class="tag-badge px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm hover:bg-blue-200 cursor-pointer">#快捷键</span>
+                    <span class="tag-badge px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm hover:bg-blue-200 cursor-pointer">#DMU运动</span>
+                    <span class="tag-badge px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm hover:bg-blue-200 cursor-pointer">#工程图</span>
+                    <span class="tag-badge px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm hover:bg-blue-200 cursor-pointer">#自由曲面</span>
+                    <span class="tag-badge px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm hover:bg-blue-200 cursor-pointer">#装配设计</span>
+                </div>
+
+                <h2 class="text-lg font-bold mt-6 mb-4 text-primary border-b pb-2">常用工具</h2>
+                <div class="space-y-2">
+                    <a href="#" class="flex items-center p-2 rounded-md hover:bg-blue-50 transition-all-300">
+                        <i class="fa fa-keyboard-o w-6 text-primary"></i>
+                        <span>快捷键速查</span>
+                    </a>
+                    <a href="#" class="flex items-center p-2 rounded-md hover:bg-blue-50 transition-all-300">
+                        <i class="fa fa-download w-6 text-primary"></i>
+                        <span>模板下载</span>
+                    </a>
+                    <a href="#" class="flex items-center p-2 rounded-md hover:bg-blue-50 transition-all-300">
+                        <i class="fa fa-cubes w-6 text-primary"></i>
+                        <span>材料库</span>
+                    </a>
+                    <a href="#" class="flex items-center p-2 rounded-md hover:bg-blue-50 transition-all-300">
+                        <i class="fa fa-calculator w-6 text-primary"></i>
+                        <span>在线计算器</span>
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- 右侧内容区 -->
+        <main class="w-full md:w-3/4">
+            <!-- 欢迎横幅 -->
+            <div class="bg-gradient-blue rounded-lg shadow-md p-6 mb-6 text-white">
+                <h2 class="text-2xl font-bold mb-2">欢迎来到CATIA知识大全</h2>
+                <p class="mb-4">您的专业CATIA学习与参考平台，提供全面的基础知识、实用技巧和汽车设计资源。</p>
+                <div class="flex flex-wrap gap-3">
+                    <button class="bg-white text-primary px-4 py-2 rounded-md hover:bg-blue-50 transition-all-300 flex items-center">
+                        <i class="fa fa-play-circle mr-2"></i>
+                        开始学习
+                    </button>
+                    <button class="bg-blue-800 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-all-300 flex items-center">
+                        <i class="fa fa-bookmark mr-2"></i>
+                        收藏本站
+                    </button>
+                </div>
+            </div>
+
+            <!-- 基础知识部分 -->
+            <section id="basic-knowledge" class="mb-8">
+                <h2 class="text-2xl font-bold mb-4 text-gray-800 border-l-4 border-primary pl-3">基础知识</h2>
+                
+                <!-- 界面介绍 -->
+                <div id="basic-interface" class="bg-white rounded-lg shadow-card p-6 mb-6">
+                    <h3 class="text-xl font-bold mb-4 text-gray-700 flex items-center">
+                        <i class="fa fa-desktop text-primary mr-2"></i>
+                        CATIA界面介绍
+                    </h3>
+                    
+                    <div class="mb-6">
+                        <p class="text-gray-700 mb-4">CATIA界面由多个关键部分组成，熟悉这些部分将帮助您更高效地使用软件。</p>
+                        
+                        <div class="bg-gray-100 rounded-lg p-4 mb-4">
+                            <img src="https://p3-doubao-search-sign.byteimg.com/labis/77a373943a61c3ed97fd24601b0be8b5~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1791617452&x-signature=JembjMv%2B85ntGCRpV9TPwFqrfLc%3D" alt="CATIA界面" class="w-full rounded-lg shadow-sm">
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <h4 class="font-semibold text-gray-800 mb-2">主要界面元素：</h4>
+                                <ul class="list-disc list-inside text-gray-700 space-y-1">
+                                    <li><strong>菜单栏</strong>：包含所有CATIA功能的主入口</li>
+                                    <li><strong>工具栏</strong>：常用命令的快捷访问方式</li>
+                                    <li><strong>特征树</strong>：显示当前文档的结构层次</li>
+                                    <li><strong>工作区</strong>：3D模型的显示和操作区域</li>
+                                    <li><strong>指南针</strong>：用于空间定位和方向控制</li>
+                                    <li><strong>状态栏</strong>：显示当前操作状态和提示信息</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <h4 class="font-semibold text-gray-800 mb-2">自定义界面：</h4>
+                                <ul class="list-disc list-inside text-gray-700 space-y-1">
+                                    <li>通过"工具 > 自定义"调整界面布局</li>
+                                    <li>创建和保存自定义工作界面</li>
+                                    <li>调整工具栏显示/隐藏状态</li>
+                                    <li>创建命令快捷方式</li>
+                                    <li>设置键盘快捷键</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h4 class="font-semibold text-gray-800 mb-2">视图控制技巧：</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <div class="bg-white p-3 rounded shadow-sm">
+                                <h5 class="font-medium text-gray-800 mb-1">基本视图操作</h5>
+                                <ul class="text-sm text-gray-700 space-y-1">
+                                    <li>旋转：鼠标中键 + 拖动</li>
+                                    <li>平移：Shift + 鼠标中键 + 拖动</li>
+                                    <li>缩放：鼠标滚轮或Ctrl + 鼠标中键 + 拖动</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-white p-3 rounded shadow-sm">
+                                <h5 class="font-medium text-gray-800 mb-1">标准视图</h5>
+                                <ul class="text-sm text-gray-700 space-y-1">
+                                    <li>正视图：F2</li>
+                                    <li>俯视图：F3</li>
+                                    <li>侧视图：F4</li>
+                                    <li>轴测图：F5</li>
+                                    <li>等轴测图：F6</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-white p-3 rounded shadow-sm">
+                                <h5 class="font-medium text-gray-800 mb-1">高级视图控制</h5>
+                                <ul class="text-sm text-gray-700 space-y-1">
+                                    <li>局部放大：双击鼠标中键</li>
+                                    <li>适应窗口：Ctrl + F</li>
+                                    <li>恢复上一视图：Shift + F3</li>
+                                    <li>自定义视图：视图 > 视图模式</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 模块概览 -->
+                <div id="basic-modules" class="bg-white rounded-lg shadow-card p-6 mb-6">
+                    <h3 class="text-xl font-bold mb-4 text-gray-700 flex items-center">
+                        <i class="fa fa-th-large text-primary mr-2"></i>
+                        CATIA模块概览
+                    </h3>
+                    
+                    <div class="mb-6">
+                        <p class="text-gray-700 mb-4">CATIA提供了丰富的功能模块，涵盖了从概念设计到制造的完整产品开发流程。</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <h4 class="font-semibold text-gray-800 mb-3">设计类模块</h4>
+                                <ul class="space-y-2">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                        <div>
+                                            <strong>零件设计 (Part Design)</strong>
+                                            <p class="text-sm text-gray-600">创建和编辑3D实体模型</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                        <div>
+                                            <strong>创成式外形设计 (GSD)</strong>
+                                            <p class="text-sm text-gray-600">创建复杂曲面和自由形状</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                        <div>
+                                            <strong>装配设计 (Assembly Design)</strong>
+                                            <p class="text-sm text-gray-600">创建和管理产品装配</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                        <div>
+                                            <strong>工程图 (Drafting)</strong>
+                                            <p class="text-sm text-gray-600">创建2D工程图纸</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                        <div>
+                                            <strong>草图设计 (Sketch Tracer)</strong>
+                                            <p class="text-sm text-gray-600">基于2D图像创建3D模型</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <h4 class="font-semibold text-gray-800 mb-3">分析与仿真模块</h4>
+                                <ul class="space-y-2">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                        <div>
+                                            <strong>有限元分析 (FEM)</strong>
+                                            <p class="text-sm text-gray-600">结构强度和性能分析</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                        <div>
+                                            <strong>DMU空间分析</strong>
+                                            <p class="text-sm text-gray-600">干涉检查和间隙分析</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                        <div>
+                                            <strong>运动机构 (DMU Kinematics)</strong>
+                                            <p class="text-sm text-gray-600">模拟机械运动</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                        <div>
+                                            <strong>流体动力学分析 (CFD)</strong>
+                                            <p class="text-sm text-gray-600">流体流动和热传导分析</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                        <div>
+                                            <strong>疲劳分析</strong>
+                                            <p class="text-sm text-gray-600">预测产品使用寿命</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-100 rounded-lg p-4">
+                        <h4 class="font-semibold text-gray-800 mb-3">模块间的数据传递</h4>
+                        <p class="text-gray-700 mb-3">CATIA模块之间通过关联设计实现无缝数据传递，确保设计变更能够自动传播到相关模块。</p>
+                        
+                        <div class="flex flex-col md:flex-row gap-4">
+                            <div class="md:w-1/2 bg-white p-3 rounded shadow-sm">
+                                <h5 class="font-medium text-gray-800 mb-2">正向关联</h5>
+                                <ul class="text-sm text-gray-700 space-y-1">
+                                    <li>草图变更 → 特征更新</li>
+                                    <li>零件变更 → 装配更新</li>
+                                    <li>3D模型变更 → 工程图更新</li>
+                                    <li>主模型变更 → 分析模型更新</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="md:w-1/2 bg-white p-3 rounded shadow-sm">
+                                <h5 class="font-medium text-gray-800 mb-2">关联管理</h5>
+                                <ul class="text-sm text-gray-700 space-y-1">
+                                    <li>使用"链接"功能创建关联</li>
+                                    <li>通过"参考元素"保持关联</li>
+                                    <li>使用"发布"功能管理外部引用</li>
+                                    <li>通过"断开链接"解除关联</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 工作流程 -->
+                <div id="basic-workflow" class="bg-white rounded-lg shadow-card p-6">
+                    <h3 class="text-xl font-bold mb-4 text-gray-700 flex items-center">
+                        <i class="fa fa-random text-primary mr-2"></i>
+                        CATIA工作流程
+                    </h3>
+                    
+                    <div class="mb-6">
+                        <p class="text-gray-700 mb-4">CATIA的典型工作流程遵循从概念到详细设计的逻辑顺序，确保设计过程的高效和一致性。</p>
+                        
+                        <div class="relative">
+                            <!-- 工作流程图 -->
+                            <div class="flex flex-col md:flex-row justify-between items-center mb-6 relative">
+                                <div class="hidden md:block absolute top-1/2 left-0 right-0 h-1 bg-gray-300 -translate-y-1/2 z-0"></div>
+                                
+                                <div class="flex flex-col items-center mb-4 md:mb-0 z-10">
+                                    <div class="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center mb-2">1</div>
+                                    <span class="text-sm font-medium text-gray-800">需求分析</span>
+                                </div>
+                                
+                                <div class="flex flex-col items-center mb-4 md:mb-0 z-10">
+                                    <div class="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center mb-2">2</div>
+                                    <span class="text-sm font-medium text-gray-800">概念设计</span>
+                                </div>
+                                
+                                <div class="flex flex-col items-center mb-4 md:mb-0 z-10">
+                                    <div class="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center mb-2">3</div>
+                                    <span class="text-sm font-medium text-gray-800">详细设计</span>
+                                </div>
+                                
+                                <div class="flex flex-col items-center mb-4 md:mb-0 z-10">
+                                    <div class="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center mb-2">4</div>
+                                    <span class="text-sm font-medium text-gray-800">装配与验证</span>
+                                </div>
+                                
+                                <div class="flex flex-col items-center z-10">
+                                    <div class="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center mb-2">5</div>
+                                    <span class="text-sm font-medium text-gray-800">文档与发布</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-gray-800 mb-3">零件设计流程</h4>
+                            <ol class="list-decimal list-inside space-y-2 text-gray-700">
+                                <li>创建新零件文件</li>
+                                <li>设置工作平面</li>
+                                <li>绘制基础草图</li>
+                                <li>创建基础特征（拉伸、旋转等）</li>
+                                <li>添加细节特征（孔、倒角、圆角等）</li>
+                                <li>应用材料属性</li>
+                                <li>检查设计规则</li>
+                                <li>保存并更新装配</li>
+                            </ol>
+                        </div>
+                        
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-gray-800 mb-3">装配设计流程</h4>
+                            <ol class="list-decimal list-inside space-y-2 text-gray-700">
+                                <li>创建新装配文件</li>
+                                <li>插入第一个零件（基础零件）</li>
+                                <li>添加其他零部件</li>
+                                <li>定义装配约束</li>
+                                <li>创建子装配（如需）</li>
+                                <li>进行干涉检查</li>
+                                <li>创建爆炸视图</li>
+                                <li>生成物料清单（BOM）</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 小技巧部分 -->
+            <section id="tips-tricks" class="mb-8">
+                <h2 class="text-2xl font-bold mb-4 text-gray-800 border-l-4 border-primary pl-3">小技巧</h2>
+                
+                <!-- 快捷键 -->
+                <div id="tips-shortcuts" class="bg-white rounded-lg shadow-card p-6 mb-6">
+                    <h3 class="text-xl font-bold mb-4 text-gray-700 flex items-center">
+                        <i class="fa fa-keyboard-o text-primary mr-2"></i>
+                        常用快捷键
+                    </h3>
+                    
+                    <div class="mb-6">
+                        <p class="text-gray-700 mb-4">掌握这些常用快捷键可以显著提高您的CATIA操作效率。</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <h4 class="font-semibold text-gray-800 mb-3">通用快捷键</h4>
+                                <table class="w-full text-sm">
+                                    <tbody>
+                                        <tr class="border-b border-blue-100">
+                                            <td class="py-2 font-medium">Ctrl + N</td>
+                                            <td>新建文件</td>
+                                        </tr>
+                                        <tr class="border-b border-blue-100">
+                                            <td class="py-2 font-medium">Ctrl + O</td>
+                                            <td>打开文件</td>
+                                        </tr>
+                                        <tr class="border-b border-blue-100">
+                                            <td class="py-2 font-medium">Ctrl + S</td>
+                                            <td>保存文件</td>
+                                        </tr>
+                                        <tr class="border-b border-blue-100">
+                                            <td class="py-2 font-medium">Ctrl + C</td>
+                                            <td>复制</td>
+                                        </tr>
+                                        <tr class="border-b border-blue-100">
+                                            <td class="py-2 font-medium">Ctrl + V</td>
+                                            <td>粘贴</td>
+                                        </tr>
+                                        <tr class="border-b border-blue-100">
+                                            <td class="py-2 font-medium">Ctrl + X</td>
+                                            <td>剪切</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-2 font-medium">Ctrl + Z</td>
+                                            <td>撤销</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <h4 class="font-semibold text-gray-800 mb-3">视图控制快捷键</h4>
+                                <table class="w-full text-sm">
+                                    <tbody>
+                                        <tr class="border-b border-gray-200">
+                                            <td class="py-2 font-medium">F2</td>
+                                            <td>正视图</td>
+                                        </tr>
+                                        <tr class="border-b border-gray-200">
+                                            <td class="py-2 font-medium">F3</td>
+                                            <td>俯视图</td>
+                                        </tr>
+                                        <tr class="border-b border-gray-200">
+                                            <td class="py-2 font-medium">F4</td>
+                                            <td>侧视图</td>
+                                        </tr>
+                                        <tr class="border-b border-gray-200">
+                                            <td class="py-2 font-medium">F5</td>
+                                            <td>轴测图</td>
+                                        </tr>
+                                        <tr class="border-b border-gray-200">
+                                            <td class="py-2 font-medium">F6</td>
+                                            <td>等轴测图</td>
+                                        </tr>
+                                        <tr class="border-b border-gray-200">
+                                            <td class="py-2 font-medium">Ctrl + F</td>
+                                            <td>适应窗口</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-2 font-medium">Shift + F3</td>
+                                            <td>恢复上一视图</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-gray-800 mb-3">草图设计快捷键</h4>
+                            <table class="w-full text-sm">
+                                <tbody>
+                                    <tr class="border-b border-blue-100">
+                                        <td class="py-2 font-medium">H</td>
+                                        <td>约束水平</td>
+                                    </tr>
+                                    <tr class="border-b border-blue-100">
+                                        <td class="py-2 font-medium">V</td>
+                                        <td>约束垂直</td>
+                                    </tr>
+                                    <tr class="border-b border-blue-100">
+                                        <td class="py-2 font-medium">C</td>
+                                        <td>约束重合</td>
+                                    </tr>
+                                    <tr class="border-b border-blue-100">
+                                        <td class="py-2 font-medium">T</td>
+                                        <td>约束相切</td>
+                                    </tr>
+                                    <tr class="border-b border-blue-100">
+                                        <td class="py-2 font-medium">D</td>
+                                        <td>添加尺寸</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2 font-medium">Esc</td>
+                                        <td>退出当前命令</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-gray-800 mb-3">特征操作快捷键</h4>
+                            <table class="w-full text-sm">
+                                <tbody>
+                                    <tr class="border-b border-gray-200">
+                                        <td class="py-2 font-medium">Ctrl + R</td>
+                                        <td>重复上一特征</td>
+                                    </tr>
+                                    <tr class="border-b border-gray-200">
+                                        <td class="py-2 font-medium">Ctrl + D</td>
+                                        <td>定义工作对象</td>
+                                    </tr>
+                                    <tr class="border-b border-gray-200">
+                                        <td class="py-2 font-medium">Ctrl + B</td>
+                                        <td>隐藏/显示</td>
+                                    </tr>
+                                    <tr class="border-b border-gray-200">
+                                        <td class="py-2 font-medium">Ctrl + Shift + B</td>
+                                        <td>隐藏/显示所有</td>
+                                    </tr>
+                                    <tr class="border-b border-gray-200">
+                                        <td class="py-2 font-medium">Alt + 鼠标左键</td>
+                                        <td>快速编辑特征</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2 font-medium">Alt + 鼠标右键</td>
+                                        <td>快速复制特征</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 鼠标操作 -->
+                <div id="tips-mouse" class="bg-white rounded-lg shadow-card p-6 mb-6">
+                    <h3 class="text-xl font-bold mb-4 text-gray-700 flex items-center">
+                        <i class="fa fa-hand-pointer-o text-primary mr-2"></i>
+                        鼠标操作技巧
+                    </h3>
+                    
+                    <div class="mb-6">
+                        <p class="text-gray-700 mb-4">CATIA提供了丰富的鼠标操作方式，掌握这些技巧可以大幅提高工作效率。</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <h4 class="font-semibold text-gray-800 mb-3 text-center">基本操作</h4>
+                                <ul class="space-y-2 text-gray-700">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-mouse-pointer text-primary mt-1 mr-2"></i>
+                                        <div>
+                                            <strong>左键</strong>
+                                            <p class="text-sm">选择对象、确认操作</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-hand-paper-o text-primary mt-1 mr-2"></i>
+                                        <div>
+                                            <strong>中键</strong>
+                                            <p class="text-sm">旋转视图</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-hand-peace-o text-primary mt-1 mr-2"></i>
+                                        <div>
+                                            <strong>右键</strong>
+                                            <p class="text-sm">打开上下文菜单</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-arrows-v text-primary mt-1 mr-2"></i>
+                                        <div>
+                                            <strong>滚轮</strong>
+                                            <p class="text-sm">缩放视图</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <h4 class="font-semibold text-gray-800 mb-3 text-center">组合操作</h4>
+                                <ul class="space-y-2 text-gray-700">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-arrows text-primary mt-1 mr-2"></i>
+                                        <div>
+                                            <strong>Shift + 中键</strong>
+                                            <p class="text-sm">平移视图</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-search-plus text-primary mt-1 mr-2"></i>
+                                        <div>
+                                            <strong>Ctrl + 中键</strong>
+                                            <p class="text-sm">缩放视图</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-object-group text-primary mt-1 mr-2"></i>
+                                        <div>
+                                            <strong>Alt + 左键</strong>
+                                            <p class="text-sm">快速编辑特征</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-clone text-primary mt-1 mr-2"></i>
+                                        <div>
+                                            <strong>Alt + 右键</strong>
+                                            <p class="text-sm">快速复制特征</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <h4 class="font-semibold text-gray-800 mb-3 text-center">高级操作</h4>
+                                <ul class="space-y-2 text-gray-700">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-expand text-primary mt-1 mr-2"></i>
+                                        <div>
+                                            <strong>双击中键</strong>
+                                            <p class="text-sm">局部放大</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-compress text-primary mt-1 mr-2"></i>
+                                        <div>
+                                            <strong>三击中键</strong>
+                                            <p class="text-sm">适应窗口</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-refresh text-primary mt-1 mr-2"></i>
+                                        <div>
+                                            <strong>Shift + F3</strong>
+                                            <p class="text-sm">恢复上一视图</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-magic text-primary mt-1 mr-2"></i>
+                                        <div>
+                                            <strong>Ctrl + Shift + 中键</strong>
+                                            <p class="text-sm">自定义视图</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-100 rounded-lg p-4">
+                        <h4 class="font-semibold text-gray-800 mb-3">鼠标手势技巧</h4>
+                        <p class="text-gray-700 mb-3">CATIA支持鼠标手势操作，可以通过预定义的手势快速执行常用命令。</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-white p-3 rounded shadow-sm">
+                                <h5 class="font-medium text-gray-800 mb-2">启用鼠标手势</h5>
+                                <ol class="list-decimal list-inside text-sm text-gray-700 space-y-1">
+                                    <li>点击"工具 > 自定义"</li>
+                                    <li>选择"鼠标手势"选项卡</li>
+                                    <li>勾选"启用鼠标手势"</li>
+                                    <li>配置手势与命令的对应关系</li>
+                                    <li>点击"确定"保存设置</li>
+                                </ol>
+                            </div>
+                            
+                            <div class="bg-white p-3 rounded shadow-sm">
+                                <h5 class="font-medium text-gray-800 mb-2">常用手势示例</h5>
+                                <ul class="text-sm text-gray-700 space-y-1">
+                                    <li>→ 右滑：撤销</li>
+                                    <li>← 左滑：重做</li>
+                                    <li>↑ 上滑：适应窗口</li>
+                                    <li>↓ 下滑：隐藏/显示</li>
+                                    <li>↘ 右下：切换工作台</li>
+                                    <li>↖ 左上：保存</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 效率提升 -->
+                <div id="tips-efficiency" class="bg-white rounded-lg shadow-card p-6">
+                    <h3 class="text-xl font-bold mb-4 text-gray-700 flex items-center">
+                        <i class="fa fa-bolt text-primary mr-2"></i>
+                        效率提升技巧
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-gray-800 mb-3">工作环境优化</h4>
+                            <ul class="space-y-2 text-gray-700">
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                    <div>
+                                        <strong>自定义工作界面</strong>
+                                        <p class="text-sm">根据工作需求调整工具栏和命令位置</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                    <div>
+                                        <strong>使用工作目录</strong>
+                                        <p class="text-sm">设置默认工作目录，便于文件管理</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                    <div>
+                                        <strong>配置键盘快捷键</strong>
+                                        <p class="text-sm">为常用命令设置个性化快捷键</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                    <div>
+                                        <strong>使用多窗口操作</strong>
+                                        <p class="text-sm">同时打开多个视图，提高设计效率</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                    <div>
+                                        <strong>设置自动保存</strong>
+                                        <p class="text-sm">定期自动保存，防止数据丢失</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-gray-800 mb-3">设计技巧</h4>
+                            <ul class="space-y-2 text-gray-700">
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                    <div>
+                                        <strong>使用模板文件</strong>
+                                        <p class="text-sm">创建包含常用设置的模板文件</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                    <div>
+                                        <strong>参数化设计</strong>
+                                        <p class="text-sm">使用参数和公式，便于后续修改</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                    <div>
+                                        <strong>特征重命名</strong>
+                                        <p class="text-sm">为特征提供有意义的名称，便于识别</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                    <div>
+                                        <strong>使用PowerCopy</strong>
+                                        <p class="text-sm">将常用特征组合保存为PowerCopy</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                    <div>
+                                        <strong>批量操作</strong>
+                                        <p class="text-sm">使用批量操作功能，同时处理多个特征</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 bg-blue-50 p-4 rounded-lg">
+                        <h4 class="font-semibold text-gray-800 mb-3">常见问题解决</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-white p-3 rounded shadow-sm">
+                                <h5 class="font-medium text-gray-800 mb-2">性能优化</h5>
+                                <ul class="text-sm text-gray-700 space-y-1">
+                                    <li>关闭不必要的视图和窗口</li>
+                                    <li>使用轻量级表示模式</li>
+                                    <li>定期清理临时文件</li>
+                                    <li>优化大型装配体显示</li>
+                                    <li>增加虚拟内存</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-white p-3 rounded shadow-sm">
+                                <h5 class="font-medium text-gray-800 mb-2">文件管理</h5>
+                                <ul class="text-sm text-gray-700 space-y-1">
+                                    <li>使用一致的文件命名规则</li>
+                                    <li>定期备份重要文件</li>
+                                    <li>使用产品结构管理（PDM）</li>
+                                    <li>避免文件路径过长</li>
+                                    <li>使用相对路径引用</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 理论知识部分 -->
+            <section id="theoretical-knowledge" class="mb-8">
+                <h2 class="text-2xl font-bold mb-4 text-gray-800 border-l-4 border-primary pl-3">理论知识</h2>
+                
+                <!-- 建模理论 -->
+                <div id="theory-modeling" class="bg-white rounded-lg shadow-card p-6 mb-6">
+                    <h3 class="text-xl font-bold mb-4 text-gray-700 flex items-center">
+                        <i class="fa fa-cubes text-primary mr-2"></i>
+                        CATIA建模理论
+                    </h3>
+                    
+                    <div class="mb-6">
+                        <p class="text-gray-700 mb-4">CATIA建模基于参数化设计和特征建模的理论，理解这些基础概念对高效使用软件至关重要。</p>
+                        
+                        <div class="bg-gray-50 p-4 rounded-lg mb-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">参数化设计原理</h4>
+                            <p class="text-gray-700 mb-3">参数化设计是CATIA的核心特性，它允许通过修改参数来控制模型的形状和尺寸。</p>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="bg-white p-3 rounded shadow-sm">
+                                    <h5 class="font-medium text-gray-800 mb-2">参数化设计特点</h5>
+                                    <ul class="list-disc list-inside text-sm text-gray-700 space-y-1">
+                                        <li>基于特征和约束的建模</li>
+                                        <li>尺寸驱动的几何形状</li>
+                                        <li>设计变更的关联性传播</li>
+                                        <li>支持设计意图的捕捉和表达</li>
+                                        <li>便于系列化产品设计</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="bg-white p-3 rounded shadow-sm">
+                                    <h5 class="font-medium text-gray-800 mb-2">参数类型</h5>
+                                    <ul class="list-disc list-inside text-sm text-gray-700 space-y-1">
+                                        <li><strong>尺寸参数</strong>：控制几何尺寸</li>
+                                        <li><strong>约束参数</strong>：控制几何关系</li>
+                                        <li><strong>用户参数</strong>：自定义设计参数</li>
+                                        <li><strong>公式参数</strong>：基于数学关系的参数</li>
+                                        <li><strong>测量参数</strong>：基于模型测量的参数</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-gray-800 mb-2">特征建模理论</h4>
+                            <p class="text-gray-700 mb-3">特征建模是CATIA中创建3D模型的基本方法，它将几何形状分解为可管理的特征单元。</p>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div class="bg-white p-3 rounded shadow-sm">
+                                    <h5 class="font-medium text-gray-800 mb-2 text-center">基础特征</h5>
+                                    <ul class="list-disc list-inside text-sm text-gray-700 space-y-1">
+                                        <li>拉伸（Extrude）</li>
+                                        <li>旋转（Revolve）</li>
+                                        <li>扫掠（Sweep）</li>
+                                        <li>放样（Loft）</li>
+                                        <li>填充（Pad）</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="bg-white p-3 rounded shadow-sm">
+                                    <h5 class="font-medium text-gray-800 mb-2 text-center">修饰特征</h5>
+                                    <ul class="list-disc list-inside text-sm text-gray-700 space-y-1">
+                                        <li>倒角（Chamfer）</li>
+                                        <li>圆角（Fillet）</li>
+                                        <li>孔（Hole）</li>
+                                        <li>槽（Slot）</li>
+                                        <li>筋（Rib）</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="bg-white p-3 rounded shadow-sm">
+                                    <h5 class="font-medium text-gray-800 mb-2 text-center">变换特征</h5>
+                                    <ul class="list-disc list-inside text-sm text-gray-700 space-y-1">
+                                        <li>镜像（Mirror）</li>
+                                        <li>阵列（Pattern）</li>
+                                        <li>平移（Translate）</li>
+                                        <li>旋转（Rotate）</li>
+                                        <li>缩放（Scale）</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-gray-800 mb-3">设计树结构</h4>
+                            <p class="text-gray-700 mb-3">CATIA的设计树（Feature Tree）是组织和管理模型特征的层次结构。</p>
+                            
+                            <div class="bg-white p-3 rounded shadow-sm">
+                                <h5 class="font-medium text-gray-800 mb-2">设计树组织原则</h5>
+                                <ul class="list-disc list-inside text-sm text-gray-700 space-y-1">
+                                    <li>自上而下的层次结构</li>
+                                    <li>父子关系的特征依赖</li>
+                                    <li>特征的创建顺序重要性</li>
+                                    <li>使用文件夹组织相关特征</li>
+                                    <li>特征重命名提高可读性</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-gray-800 mb-3">草图设计原则</h4>
+                            <p class="text-gray-700 mb-3">草图是CATIA建模的基础，良好的草图设计对于高效建模至关重要。</p>
+                            
+                            <div class="bg-white p-3 rounded shadow-sm">
+                                <h5 class="font-medium text-gray-800 mb-2">草图设计最佳实践</h5>
+                                <ul class="list-disc list-inside text-sm text-gray-700 space-y-1">
+                                    <li>使用最小必要的几何元素</li>
+                                    <li>完全约束草图（无自由度）</li>
+                                    <li>使用几何约束而非尺寸约束</li>
+                                    <li>避免过约束和欠约束</li>
+                                    <li>使用构造线辅助定位</li>
+                                    <li>保持草图简洁清晰</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 曲面理论 -->
+                <div id="theory-surface" class="bg-white rounded-lg shadow-card p-6 mb-6">
+                    <h3 class="text-xl font-bold mb-4 text-gray-700 flex items-center">
+                        <i class="fa fa-object-group text-primary mr-2"></i>
+                        CATIA曲面理论
+                    </h3>
+                    
+                    <div class="mb-6">
+                        <h4 class="font-semibold text-gray-800 mb-2">NURBS曲面理论</h4>
+                        <p class="text-gray-700 mb-4">NURBS（非均匀有理B样条）是CATIA中曲面建模的基础，它提供了一种数学方法来表示和控制复杂的自由曲面。</p>
+                        
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h5 class="font-medium text-gray-800 mb-2">NURBS曲面的关键概念：</h5>
+                            <ul class="list-disc list-inside text-gray-700 space-y-1">
+                                <li><strong>控制点（Control Points）</strong>：影响曲面形状的点，形成控制网格</li>
+                                <li><strong>节点向量（Knot Vector）</strong>：定义参数空间中的分割点</li>
+                                <li><strong>阶数（Degree）</strong>：决定曲面的灵活性，通常为3或5</li>
+                                <li><strong>权重（Weights）</strong>：影响控制点对曲面的影响力</li>
+                                <li><strong>参数空间（Parameter Space）</strong>：曲面上的UV坐标系统</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <h4 class="font-semibold text-gray-800 mb-2">曲面连续性</h4>
+                        <p class="text-gray-700 mb-4">曲面连续性是评估曲面之间连接质量的重要指标，在汽车设计等领域尤为重要。</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="bg-white border border-gray-200 rounded-lg p-3">
+                                <h5 class="font-medium text-gray-800 mb-2 text-center">G0 连续性</h5>
+                                <p class="text-sm text-gray-700 text-center mb-2">位置连续</p>
+                                <div class="h-20 bg-gray-100 rounded flex items-center justify-center">
+                                    <div class="w-16 h-16 bg-blue-200 rounded-l-full"></div>
+                                    <div class="w-16 h-16 bg-green-200 rounded-r-full"></div>
+                                </div>
+                                <p class="text-xs text-gray-600 mt-2">曲面仅在边界处接触，无切线连续性</p>
+                            </div>
+                            
+                            <div class="bg-white border border-gray-200 rounded-lg p-3">
+                                <h5 class="font-medium text-gray-800 mb-2 text-center">G1 连续性</h5>
+                                <p class="text-sm text-gray-700 text-center mb-2">切线连续</p>
+                                <div class="h-20 bg-gray-100 rounded flex items-center justify-center">
+                                    <div class="w-16 h-16 bg-blue-200 rounded-l-full relative">
+                                        <div class="absolute top-1/2 right-0 w-8 h-1 bg-blue-400 -translate-y-1/2"></div>
+                                    </div>
+                                    <div class="w-16 h-16 bg-green-200 rounded-r-full relative">
+                                        <div class="absolute top-1/2 left-0 w-8 h-1 bg-green-400 -translate-y-1/2"></div>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-gray-600 mt-2">曲面在边界处相切，但曲率不连续</p>
+                            </div>
+                            
+                            <div class="bg-white border border-gray-200 rounded-lg p-3">
+                                <h5 class="font-medium text-gray-800 mb-2 text-center">G2 连续性</h5>
+                                <p class="text-sm text-gray-700 text-center mb-2">曲率连续</p>
+                                <div class="h-20 bg-gray-100 rounded flex items-center justify-center">
+                                    <div class="w-16 h-16 bg-blue-200 rounded-l-full relative">
+                                        <div class="absolute top-1/2 right-0 w-8 h-1 bg-blue-400 -translate-y-1/2"></div>
+                                        <div class="absolute top-1/2 right-4 w-4 h-1 bg-blue-600 -translate-y-1/2"></div>
+                                    </div>
+                                    <div class="w-16 h-16 bg-green-200 rounded-r-full relative">
+                                        <div class="absolute top-1/2 left-0 w-8 h-1 bg-green-400 -translate-y-1/2"></div>
+                                        <div class="absolute top-1/2 left-4 w-4 h-1 bg-green-600 -translate-y-1/2"></div>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-gray-600 mt-2">曲面在边界处曲率连续，视觉上平滑</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-semibold text-gray-800 mb-2">A级曲面标准</h4>
+                        <p class="text-gray-700 mb-4">A级曲面（Class A Surface）是汽车和产品设计中的高标准曲面，要求极高的光顺度和美学质量。</p>
+                        
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <h5 class="font-medium text-gray-800 mb-2">A级曲面的特征：</h5>
+                            <ul class="list-disc list-inside text-gray-700 space-y-1">
+                                <li>至少达到G2连续性，通常需要G3或更高</li>
+                                <li>均匀的曲面曲率分布，无突变</li>
+                                <li>反射线平滑，无扭曲或不自然的变形</li>
+                                <li>合理的UV线分布，避免极端拉伸</li>
+                                <li>满足制造工艺要求，如注塑或冲压可行性</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 装配理论 -->
+                <div id="theory-assembly" class="bg-white rounded-lg shadow-card p-6">
+                    <h3 class="text-xl font-bold mb-4 text-gray-700 flex items-center">
+                        <i class="fa fa-cogs text-primary mr-2"></i>
+                        CATIA装配理论
+                    </h3>
+                    
+                    <div class="mb-6">
+                        <h4 class="font-semibold text-gray-800 mb-2">装配约束理论</h4>
+                        <p class="text-gray-700 mb-4">装配约束是CATIA中定义零部件之间相对位置和运动关系的规则，是装配设计的核心。</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <h5 class="font-medium text-gray-800 mb-2">主要约束类型：</h5>
+                                <ul class="list-disc list-inside text-gray-700 space-y-1">
+                                    <li><strong>重合（Coincidence）</strong>：使两个元素（点、线、面）重合</li>
+                                    <li><strong>接触（Contact）</strong>：使两个曲面接触</li>
+                                    <li><strong>偏移（Offset）</strong>：定义两个元素之间的距离</li>
+                                    <li><strong>角度（Angle）</strong>：定义两个元素之间的角度</li>
+                                    <li><strong>固定（Fix）</strong>：固定零部件的位置</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h5 class="font-medium text-gray-800 mb-2">约束管理原则：</h5>
+                                <ul class="list-disc list-inside text-gray-700 space-y-1">
+                                    <li>使用最少的约束实现设计意图</li>
+                                    <li>优先使用几何约束而非尺寸约束</li>
+                                    <li>避免过约束（Over-constraint）</li>
+                                    <li>使用参考几何体作为约束基准</li>
+                                    <li>合理组织约束顺序，便于修改</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <h4 class="font-semibold text-gray-800 mb-2">设计方法：自顶向下 vs 自底向上</h4>
+                        <p class="text-gray-700 mb-4">CATIA支持两种主要的装配设计方法，各有优缺点，适用于不同的设计场景。</p>
+                        
+                        <div class="flex flex-col md:flex-row gap-4">
+                            <div class="md:w-1/2 bg-white border border-gray-200 rounded-lg p-4">
+                                <h5 class="font-medium text-gray-800 mb-2 flex items-center">
+                                    <i class="fa fa-arrow-down text-primary mr-2"></i>
+                                    自顶向下设计（Top-Down）
+                                </h5>
+                                <ul class="list-disc list-inside text-gray-700 space-y-1 text-sm">
+                                    <li>从整体产品定义开始，逐步细化到零部件</li>
+                                    <li>使用骨架模型（Skeleton）传递设计意图</li>
+                                    <li>各零部件之间保持关联性</li>
+                                    <li>适合概念设计和创新产品开发</li>
+                                    <li>便于整体调整和变更管理</li>
+                                </ul>
+                            </div>
+                            <div class="md:w-1/2 bg-white border border-gray-200 rounded-lg p-4">
+                                <h5 class="font-medium text-gray-800 mb-2 flex items-center">
+                                    <i class="fa fa-arrow-up text-primary mr-2"></i>
+                                    自底向上设计（Bottom-Up）
+                                </h5>
+                                <ul class="list-disc list-inside text-gray-700 space-y-1 text-sm">
+                                    <li>先创建各个零部件，再组装成完整产品</li>
+                                    <li>零部件设计相对独立</li>
+                                    <li>通过装配约束定义零部件关系</li>
+                                    <li>适合标准化程度高的产品</li>
+                                    <li>便于并行设计和团队协作</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-semibold text-gray-800 mb-2">数字样机技术</h4>
+                        <p class="text-gray-700 mb-4">数字样机（Digital Mock-Up, DMU）是CATIA中用于虚拟产品验证和仿真的高级功能。</p>
+                        
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <h5 class="font-medium text-gray-800 mb-2">DMU主要功能：</h5>
+                            <ul class="list-disc list-inside text-gray-700 space-y-1">
+                                <li><strong>DMU空间分析</strong>：检查零部件之间的干涉和间隙</li>
+                                <li><strong>DMU运动机构</strong>：模拟机械运动，验证运动学性能</li>
+                                <li><strong>DMU漫游</strong>：在虚拟环境中浏览和审查产品</li>
+                                <li><strong>DMU优化器</strong>：自动优化零部件位置和运动</li>
+                                <li><strong>DMU审查</strong>：创建交互式产品演示和技术文档</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 汽车内外饰设计专区 -->
+            <section id="auto-design" class="mb-8">
+                <h2 class="text-2xl font-bold mb-4 text-gray-800 border-l-4 border-primary pl-3">汽车内外饰设计专区</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <!-- 内饰设计 -->
+                    <div id="auto-interior" class="bg-white rounded-lg shadow-card overflow-hidden hover:shadow-card-hover transition-all-300">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/mosaic-legacy/106a00002d51377fa769~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1791617453&x-signature=Wsp8UVYmORqjpWQFnhvKI6TTuNM%3D" alt="汽车内饰设计" class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <h3 class="text-lg font-bold mb-2 text-gray-800">内饰设计</h3>
+                            <p class="text-gray-600 text-sm mb-4">学习汽车内饰设计的关键要素、人机工程学原则和CATIA实现方法。</p>
+                            <button class="bg-primary hover:bg-blue-700 text-white py-1 px-4 rounded text-sm transition-all-300 w-full">
+                                查看详情
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 外饰设计 -->
+                    <div id="auto-exterior" class="bg-white rounded-lg shadow-card overflow-hidden hover:shadow-card-hover transition-all-300">
+                        <img src="https://p26-doubao-search-sign.byteimg.com/labis/a07c9adc89a2414645dc8cf218f58993~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1791617453&x-signature=2B%2F042l0jmZvv67yGn7uLZ0Kjnw%3D" alt="汽车外饰设计" class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <h3 class="text-lg font-bold mb-2 text-gray-800">外饰设计</h3>
+                            <p class="text-gray-600 text-sm mb-4">掌握汽车外饰曲面设计技术、空气动力学考虑和A级曲面创建方法。</p>
+                            <button class="bg-primary hover:bg-blue-700 text-white py-1 px-4 rounded text-sm transition-all-300 w-full">
+                                查看详情
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 详细内容：内饰设计 -->
+                <div id="auto-interior-details" class="bg-white rounded-lg shadow-card p-6 mb-6">
+                    <h3 class="text-xl font-bold mb-4 text-gray-700 flex items-center">
+                        <i class="fa fa-car text-primary mr-2"></i>
+                        汽车内饰设计
+                    </h3>
+                    
+                    <div class="mb-6">
+                        <h4 class="font-semibold text-gray-800 mb-2">内饰设计关键要素</h4>
+                        <p class="text-gray-700 mb-4">汽车内饰设计需要平衡美学、功能性、人机工程学和制造可行性等多个方面。</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="bg-gray-50 p-3 rounded-lg">
+                                <h5 class="font-medium text-gray-800 mb-2 text-center">美学设计</h5>
+                                <ul class="list-disc list-inside text-gray-700 space-y-1 text-sm">
+                                    <li>色彩方案与材质搭配</li>
+                                    <li>线条与形态设计</li>
+                                    <li>层次感与空间感</li>
+                                    <li>视觉焦点与强调区域</li>
+                                </ul>
+                            </div>
+                            <div class="bg-gray-50 p-3 rounded-lg">
+                                <h5 class="font-medium text-gray-800 mb-2 text-center">功能性设计</h5>
+                                <ul class="list-disc list-inside text-gray-700 space-y-1 text-sm">
+                                    <li>控制面板布局</li>
+                                    <li>储物空间设计</li>
+                                    <li>操作便利性</li>
+                                    <li>视野与照明</li>
+                                </ul>
+                            </div>
+                            <div class="bg-gray-50 p-3 rounded-lg">
+                                <h5 class="font-medium text-gray-800 mb-2 text-center">人机工程学</h5>
+                                <ul class="list-disc list-inside text-gray-700 space-y-1 text-sm">
+                                    <li>乘坐舒适性</li>
+                                    <li>操作可达性</li>
+                                    <li>视野范围</li>
+                                    <li>人体尺寸适配</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <h4 class="font-semibold text-gray-800 mb-2">CATIA内饰设计工作流程</h4>
+                        <p class="text-gray-700 mb-4">CATIA提供了专门的工具和方法来支持汽车内饰设计的整个流程。</p>
+                        
+                        <div class="relative">
+                            <!-- 工作流程图 -->
+                            <div class="flex flex-col md:flex-row justify-between items-center mb-6 relative">
+                                <div class="hidden md:block absolute top-1/2 left-0 right-0 h-1 bg-gray-300 -translate-y-1/2 z-0"></div>
+                                
+                                <div class="flex flex-col items-center mb-4 md:mb-0 z-10">
+                                    <div class="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center mb-2">1</div>
+                                    <span class="text-sm font-medium text-gray-800">概念设计</span>
+                                </div>
+                                
+                                <div class="flex flex-col items-center mb-4 md:mb-0 z-10">
+                                    <div class="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center mb-2">2</div>
+                                    <span class="text-sm font-medium text-gray-800">CAS模型</span>
+                                </div>
+                                
+                                <div class="flex flex-col items-center mb-4 md:mb-0 z-10">
+                                    <div class="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center mb-2">3</div>
+                                    <span class="text-sm font-medium text-gray-800">A级曲面</span>
+                                </div>
+                                
+                                <div class="flex flex-col items-center mb-4 md:mb-0 z-10">
+                                    <div class="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center mb-2">4</div>
+                                    <span class="text-sm font-medium text-gray-800">结构设计</span>
+                                </div>
+                                
+                                <div class="flex flex-col items-center z-10">
+                                    <div class="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center mb-2">5</div>
+                                    <span class="text-sm font-medium text-gray-800">验证与发布</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-semibold text-gray-800 mb-2">内饰设计最佳实践</h4>
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <ul class="list-disc list-inside text-gray-700 space-y-1">
+                                <li>使用CATIA的"创成式外形设计"模块创建复杂曲面</li>
+                                <li>利用"自由曲面造型"工具进行创意设计</li>
+                                <li>使用"DMU人体模型"进行人机工程学分析</li>
+                                <li>创建参数化模板，提高设计一致性</li>
+                                <li>使用"知识工程"功能添加设计规则和约束</li>
+                                <li>利用"渲染"模块进行材质和光照效果预览</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 详细内容：外饰设计 -->
+                <div id="auto-exterior-details" class="bg-white rounded-lg shadow-card p-6 mb-6">
+                    <h3 class="text-xl font-bold mb-4 text-gray-700 flex items-center">
+                        <i class="fa fa-car text-primary mr-2"></i>
+                        汽车外饰设计
+                    </h3>
+                    
+                    <div class="mb-6">
+                        <h4 class="font-semibold text-gray-800 mb-2">外饰设计关键考虑因素</h4>
+                        <p class="text-gray-700 mb-4">汽车外饰设计需要考虑美学、空气动力学、结构性能和制造工艺等多个因素。</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-gray-50 p-3 rounded-lg">
+                                <h5 class="font-medium text-gray-800 mb-2">空气动力学</h5>
+                                <ul class="list-disc list-inside text-gray-700 space-y-1 text-sm">
+                                    <li>风阻系数（Cd值）优化</li>
+                                    <li>气流管理与扰流设计</li>
+                                    <li>下压力与稳定性考虑</li>
+                                    <li>发动机冷却气流设计</li>
+                                </ul>
+                            </div>
+                            <div class="bg-gray-50 p-3 rounded-lg">
+                                <h5 class="font-medium text-gray-800 mb-2">结构与制造</h5>
+                                <ul class="list-disc list-inside text-gray-700 space-y-1 text-sm">
+                                    <li>钣件成形性分析</li>
+                                    <li>分模线与拔模角度设计</li>
+                                    <li>焊缝与连接点设计</li>
+                                    <li>材料厚度与强度考虑</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <h4 class="font-semibold text-gray-800 mb-2">A级曲面创建技术</h4>
+                        <p class="text-gray-700 mb-4">汽车外饰设计对曲面质量要求极高，需要掌握高级的曲面创建和编辑技术。</p>
+                        
+                        <div class="bg-white border border-gray-200 rounded-lg p-4">
+                            <h5 class="font-medium text-gray-800 mb-2">CATIA外饰曲面创建工具：</h5>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                                <div class="bg-gray-50 p-2 rounded">
+                                    <h6 class="font-medium text-gray-800 mb-1">创成式外形设计 (GSD)</h6>
+                                    <ul class="text-xs text-gray-700 space-y-1">
+                                        <li>扫描曲面</li>
+                                        <li>填充曲面</li>
+                                        <li>桥接曲面</li>
+                                        <li>多截面曲面</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-gray-50 p-2 rounded">
+                                    <h6 class="font-medium text-gray-800 mb-1">自由曲面造型 (FSS)</h6>
+                                    <ul class="text-xs text-gray-700 space-y-1">
+                                        <li>控制点编辑</li>
+                                        <li>曲面变形</li>
+                                        <li>曲面匹配</li>
+                                        <li>曲率连续性调整</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-gray-50 p-2 rounded">
+                                    <h6 class="font-medium text-gray-800 mb-1">快速曲面重建 (QSR)</h6>
+                                    <ul class="text-xs text-gray-700 space-y-1">
+                                        <li>点云处理</li>
+                                        <li>曲线拟合</li>
+                                        <li>曲面拟合</li>
+                                        <li>曲面光顺</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-semibold text-gray-800 mb-2">外饰设计验证方法</h4>
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <h5 class="font-medium text-gray-800 mb-2">视觉验证</h5>
+                                    <ul class="list-disc list-inside text-gray-700 space-y-1 text-sm">
+                                        <li>反射线分析</li>
+                                        <li>高光分析</li>
+                                        <li>曲率云图</li>
+                                        <li>斑马纹分析</li>
+                                        <li>环境贴图渲染</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h5 class="font-medium text-gray-800 mb-2">工程验证</h5>
+                                    <ul class="list-disc list-inside text-gray-700 space-y-1 text-sm">
+                                        <li>流体动力学分析 (CFD)</li>
+                                        <li>结构强度分析</li>
+                                        <li>制造可行性分析</li>
+                                        <li>干涉检查</li>
+                                        <li>公差分析</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 参数化设计 -->
+                <div id="auto-parametric" class="bg-white rounded-lg shadow-card p-6 mb-6">
+                    <h3 class="text-xl font-bold mb-4 text-gray-700 flex items-center">
+                        <i class="fa fa-sliders text-primary mr-2"></i>
+                        汽车参数化设计
+                    </h3>
+                    
+                    <div class="mb-6">
+                        <h4 class="font-semibold text-gray-800 mb-2">参数化设计在汽车开发中的应用</h4>
+                        <p class="text-gray-700 mb-4">参数化设计是现代汽车开发的核心技术，它允许设计师通过调整参数快速生成和修改设计方案。</p>
+                        
+                        <div class="bg-gray-50 p-4 rounded-lg mb-4">
+                            <h5 class="font-medium text-gray-800 mb-2">参数化设计的优势：</h5>
+                            <ul class="list-disc list-inside text-gray-700 space-y-1">
+                                <li>快速响应设计变更</li>
+                                <li>支持设计探索和优化</li>
+                                <li>提高设计一致性和质量</li>
+                                <li>简化系列化产品开发</li>
+                                <li>便于设计知识的捕获和重用</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-white border border-gray-200 rounded-lg p-4">
+                                <h5 class="font-medium text-gray-800 mb-2 flex items-center">
+                                    <i class="fa fa-cogs text-primary mr-2"></i>
+                                    CATIA参数化工具
+                                </h5>
+                                <ul class="list-disc list-inside text-gray-700 space-y-1 text-sm">
+                                    <li><strong>知识工程专家 (KWE)</strong>：创建智能参数化模型</li>
+                                    <li><strong>公式编辑器</strong>：定义参数间的数学关系</li>
+                                    <li><strong>规则编辑器</strong>：设置设计规则和约束</li>
+                                    <li><strong>表格编辑器</strong>：管理多组参数值</li>
+                                    <li><strong>PowerCopy</strong>：重用参数化特征组合</li>
+                                    <li><strong>用户特征</strong>：创建自定义参数化特征</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white border border-gray-200 rounded-lg p-4">
+                                <h5 class="font-medium text-gray-800 mb-2 flex items-center">
+                                    <i class="fa fa-car text-primary mr-2"></i>
+                                    汽车设计中的参数化应用
+                                </h5>
+                                <ul class="list-disc list-inside text-gray-700 space-y-1 text-sm">
+                                    <li><strong>车身造型</strong>：通过参数控制车身线条和曲面</li>
+                                    <li><strong>内饰布局</strong>：根据人体尺寸和功能需求调整布局</li>
+                                    <li><strong>底盘设计</strong>：优化悬架几何和性能参数</li>
+                                    <li><strong>发动机舱</strong>：根据不同动力系统调整布局</li>
+                                    <li><strong>灯具设计</strong>：创建系列化灯具产品</li>
+                                    <li><strong>座椅设计</strong>：根据不同车型和配置调整座椅尺寸</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <h4 class="font-semibold text-gray-800 mb-3">参数化设计案例：汽车前照灯</h4>
+                        <p class="text-gray-700 mb-3">以下是一个汽车前照灯参数化设计的简化流程，展示了如何使用CATIA创建参数化模型。</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="bg-white p-3 rounded shadow-sm">
+                                <h5 class="font-medium text-gray-800 mb-2 text-center">步骤1：定义参数</h5>
+                                <ol class="list-decimal list-inside text-sm text-gray-700 space-y-1">
+                                    <li>创建长度、宽度、高度参数</li>
+                                    <li>定义灯具轮廓曲线参数</li>
+                                    <li>设置光学元件位置参数</li>
+                                    <li>定义安装点位置参数</li>
+                                </ol>
+                            </div>
+                            
+                            <div class="bg-white p-3 rounded shadow-sm">
+                                <h5 class="font-medium text-gray-800 mb-2 text-center">步骤2：创建基础几何</h5>
+                                <ol class="list-decimal list-inside text-sm text-gray-700 space-y-1">
+                                    <li>基于参数创建参考点和线</li>
+                                    <li>创建轮廓曲线</li>
+                                    <li>生成基础曲面</li>
+                                    <li>创建内部结构参考</li>
+                                </ol>
+                            </div>
+                            
+                            <div class="bg-white p-3 rounded shadow-sm">
+                                <h5 class="font-medium text-gray-800 mb-2 text-center">步骤3：添加特征和关系</h5>
+                                <ol class="list-decimal list-inside text-sm text-gray-700 space-y-1">
+                                    <li>创建灯罩和灯体特征</li>
+                                    <li>添加光学元件特征</li>
+                                    <li>创建安装支架</li>
+                                    <li>定义特征间的关联关系</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 案例分析 -->
+                <div id="auto-case" class="bg-white rounded-lg shadow-card p-6">
+                    <h3 class="text-xl font-bold mb-4 text-gray-700 flex items-center">
+                        <i class="fa fa-file-text-o text-primary mr-2"></i>
+                        汽车设计案例分析
+                    </h3>
+                    
+                    <div class="mb-6">
+                        <h4 class="font-semibold text-gray-800 mb-2">案例：豪华轿车内饰设计流程</h4>
+                        <p class="text-gray-700 mb-4">这个案例展示了一个豪华轿车内饰设计的完整流程，从概念到最终产品的实现过程。</p>
+                        
+                        <div class="bg-gray-100 rounded-lg p-4 mb-4">
+                            <img src="https://p26-doubao-search-sign.byteimg.com/labis/image/baf391547a8a4b44061478f8c33d27cc~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1791617453&x-signature=hIx7ZF%2BqpKrwATcGeVFIZzUpmwc%3D" alt="豪华轿车内饰" class="w-full rounded-lg shadow-sm mb-3">
+                            <p class="text-sm text-gray-600 text-center">豪华轿车内饰设计案例</p>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <h5 class="font-medium text-gray-800 mb-2">设计挑战</h5>
+                                <ul class="list-disc list-inside text-gray-700 space-y-1 text-sm">
+                                    <li>满足高端客户对豪华感和舒适性的要求</li>
+                                    <li>集成多种高科技功能，如大尺寸显示屏、手势控制等</li>
+                                    <li>确保良好的人机工程学性能</li>
+                                    <li>平衡美学设计与制造可行性</li>
+                                    <li>符合安全法规要求</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h5 class="font-medium text-gray-800 mb-2">CATIA解决方案</h5>
+                                <ul class="list-disc list-inside text-gray-700 space-y-1 text-sm">
+                                    <li>使用"创成式外形设计"创建复杂曲面</li>
+                                    <li>应用"DMU人体模型"进行人机工程学分析</li>
+                                    <li>利用"知识工程"功能确保设计规则遵循</li>
+                                    <li>通过"渲染"模块进行材质和光照效果预览</li>
+                                    <li>使用"DMU空间分析"检查零部件干涉</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <h4 class="font-semibold text-gray-800 mb-3">案例：电动汽车外饰设计创新</h4>
+                        <p class="text-gray-700 mb-3">这个案例展示了如何利用CATIA的高级功能设计一款具有未来感的电动汽车外饰。</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="bg-white p-3 rounded shadow-sm">
+                                <h5 class="font-medium text-gray-800 mb-2 text-center">设计特点</h5>
+                                <ul class="list-disc list-inside text-sm text-gray-700 space-y-1">
+                                    <li>流畅的空气动力学造型</li>
+                                    <li>创新的灯光设计</li>
+                                    <li>独特的格栅设计（适应电动动力系统）</li>
+                                    <li>轻量化结构考虑</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-white p-3 rounded shadow-sm">
+                                <h5 class="font-medium text-gray-800 mb-2 text-center">CATIA技术应用</h5>
+                                <ul class="list-disc list-inside text-sm text-gray-700 space-y-1">
+                                    <li>A级曲面创建技术</li>
+                                    <li>参数化设计方法</li>
+                                    <li>流体动力学分析集成</li>
+                                    <li>3D打印可行性验证</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-white p-3 rounded shadow-sm">
+                                <h5 class="font-medium text-gray-800 mb-2 text-center">创新点</h5>
+                                <ul class="list-disc list-inside text-sm text-gray-700 space-y-1">
+                                    <li>自适应空气动力学元素</li>
+                                    <li>集成传感器的外饰表面</li>
+                                    <li>可持续材料应用</li>
+                                    <li>个性化定制可能性</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 底部信息 -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between">
+                <div class="mb-6 md:mb-0">
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <i class="fa fa-cube mr-2"></i>
+                        CATIA知识大全
+                    </h3>
+                    <p class="text-gray-400 max-w-md">
+                        专业的CATIA学习与参考平台，为汽车内外饰设计工程师提供全面的知识资源和实用工具。
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-8">
+                    <div>
+                        <h4 class="text-lg font-semibold mb-4">快速链接</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-all-300">首页</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-all-300">基础知识</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-all-300">小技巧</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-all-300">理论知识</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-all-300">汽车设计</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-lg font-semibold mb-4">资源下载</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-all-300">模板文件</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-all-300">快捷键指南</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-all-300">材质库</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-all-300">练习模型</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-lg font-semibold mb-4">联系我们</h4>
+                        <ul class="space-y-2">
+                            <li class="flex items-center text-gray-400">
+                                <i class="fa fa-envelope-o mr-2"></i>
+                                <span>contact@catiaknowledge.com</span>
+                            </li>
+                            <li class="flex items-center text-gray-400">
+                                <i class="fa fa-phone mr-2"></i>
+                                <span>+86 123 4567 8901</span>
+                            </li>
+                            <li class="flex items-center text-gray-400">
+                                <i class="fa fa-map-marker mr-2"></i>
+                                <span>上海市浦东新区</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-6 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm mb-4 md:mb-0">
+                    &copy; 2025 CATIA知识大全. 保留所有权利.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-white transition-all-300">
+                        <i class="fa fa-weixin text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-all-300">
+                        <i class="fa fa-weibo text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-all-300">
+                        <i class="fa fa-github text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-all-300">
+                        <i class="fa fa-linkedin text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // 导航菜单展开/折叠
+        document.addEventListener('DOMContentLoaded', function() {
+            // 导航链接点击事件
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    const target = this.getAttribute('data-target');
+                    const subNav = this.nextElementSibling;
+                    
+                    // 切换当前子菜单
+                    subNav.classList.toggle('hidden');
+                    
+                    // 切换箭头方向
+                    const arrow = this.querySelector('.fa-chevron-down');
+                    if (subNav.classList.contains('hidden')) {
+                        arrow.style.transform = 'rotate(0deg)';
+                    } else {
+                        arrow.style.transform = 'rotate(180deg)';
+                    }
+                    
+                    // 高亮当前选中的导航项
+                    navLinks.forEach(item => item.classList.remove('bg-blue-50'));
+                    this.classList.add('bg-blue-50');
+                });
+            });
+            
+            // 移动端搜索框切换
+            const mobileSearchBtn = document.getElementById('mobile-search-btn');
+            const mobileSearch = document.getElementById('mobile-search');
+            
+            mobileSearchBtn.addEventListener('click', function() {
+                mobileSearch.classList.toggle('hidden');
+            });
+            
+            // 主题切换
+            const themeToggle = document.getElementById('theme-toggle');
+            const body = document.body;
+            
+            themeToggle.addEventListener('click', function() {
+                body.classList.toggle('dark-mode');
+                const icon = themeToggle.querySelector('i');
+                if (body.classList.contains('dark-mode')) {
+                    icon.classList.remove('fa-moon-o');
+                    icon.classList.add('fa-sun-o');
+                } else {
+                    icon.classList.remove('fa-sun-o');
+                    icon.classList.add('fa-moon-o');
+                }
+            });
+            
+            // 搜索功能
+            const searchInput = document.getElementById('search-input');
+            const searchBtn = document.getElementById('search-btn');
+            
+            searchBtn.addEventListener('click', function() {
+                performSearch();
+            });
+            
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+            
+            function performSearch() {
+                const query = searchInput.value.trim().toLowerCase();
+                if (query) {
+                    alert(`正在搜索: ${query}`);
+                    // 这里可以添加实际的搜索逻辑
+                }
+            }
+            
+            // 标签点击事件
+            const tagBadges = document.querySelectorAll('.tag-badge');
+            tagBadges.forEach(tag => {
+                tag.addEventListener('click', function() {
+                    const tagText = this.textContent;
+                    alert(`正在筛选标签: ${tagText}`);
+                    // 这里可以添加实际的标签筛选逻辑
+                });
+            });
+            
+            // 详情按钮点击事件
+            const detailButtons = document.querySelectorAll('#auto-interior button, #auto-exterior button');
+            detailButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const parent = this.closest('div[id^="auto-"]');
+                    const id = parent.id;
+                    const detailsId = `${id}-details`;
+                    const details = document.getElementById(detailsId);
+                    
+                    if (details) {
+                        // 滚动到详情区域
+                        details.scrollIntoView({ behavior: 'smooth' });
+                        // 高亮详情区域
+                        details.classList.add('ring-2', 'ring-primary', 'ring-opacity-50');
+                        setTimeout(() => {
+                            details.classList.remove('ring-2', 'ring-primary', 'ring-opacity-50');
+                        }, 2000);
+                    }
+                });
+            });
+            
+            // 初始化第一个子菜单为展开状态
+            const firstNavLink = document.querySelector('.nav-link');
+            if (firstNavLink) {
+                const firstSubNav = firstNavLink.nextElementSibling;
+                if (firstSubNav) {
+                    firstSubNav.classList.remove('hidden');
+                    const arrow = firstNavLink.querySelector('.fa-chevron-down');
+                    if (arrow) {
+                        arrow.style.transform = 'rotate(180deg)';
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
